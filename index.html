@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriState.io</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .hero-section {background: linear-gradient(90deg, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.10) 100%), url('hero.webp') right center/cover no-repeat #0b0b0d; min-height: 360px;}
+    .hero-section h1, .hero-section p {text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);}
+    @media (max-width: 991.98px) {
+      .hero-section {background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), url('img/hero.webp') right center/cover no-repeat #0b0b0d;}
+    }
+    #table-grid thead th {background: linear-gradient(135deg, #ced4da 0%, #e9ecef 52%, #ffffff40 100%);}
+    .clickable-row {cursor: pointer;}
+    .clickable-row:hover td {background-color: #e9ecef;}
+    .clickable-row:hover a {color: #0a58ca !important; text-decoration: underline !important;}
+    .collapse-row td {padding: 0 !important; border-top: none;}
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand d-inline-flex flex-column align-items-end lh-1 py-1" href="#">
+          <span class="fw-bold">VeriState.io</span>
+          <small class="text-white-50 fw-normal mt-1" style="font-size: 0.7rem;">by Decoheron</small>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/docs.html">Docs</a></li>
+            <li class="nav-item"><a class="nav-link" href="/std.html">Compliance</a></li>
+            <li class="nav-item"><a class="nav-link" href="/vs.html">Vs.</a></li>
+            <li class="nav-item"><a class="nav-link" href="/wtf.html">WTF?</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://decoheron.com" target="_blank">Provider</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-section text-white d-flex align-items-center">
+    <div class="container py-4">
+      <div style="max-width: 44rem;">
+        <h1 class="fw-bold mb-3" style="font-size: 2.25rem; text-wrap: balance;">Security for high-value, low-headcount organisations.</h1>
+        <p class="mb-2" style="font-size: 1.1rem;">
+          VeriState is a complete security design and implementation for Microsoft environments. It starts from the estate as found, urgent exposure included, and ends with a simpler estate in a fully controlled state.
+        </p>
+        <p class="mb-0" style="font-size: 1.1rem;">
+          Compliance with the major frameworks and insurer requirements is a result of that state, not the target. And the work doesn't end at go-live: every day, the controls are attested as enforced.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content & Table Grid Section -->
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="fw-bold">Intuitive &amp; Verifiable</h2>
+        <p class="text-muted">Each control is built around simple principles: only you can sign in as you, only approved apps can run, nobody holds the keys all the time, and your backups sit where a thief can’t reach them.</p>
+        <p class="text-muted">Strong protection is rarely a single toggle or switch. Effective controls are a chain of safeguards working in sequence, mapped line-by-line to proven standards like the ASD Essentials, SMB1001, and MITRE ATT&amp;CK. We connect those pieces so you don't have to.</p>
+        <p class="text-muted">The result is real protection that you can understand at a glance. Straightforward concepts that pass or fail, leaving zero guesswork about where you stand.</p>
+      </div>
+
+      <div class="row g-4" id="table-grid"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>&copy; 2026 VeriState. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const grid = document.getElementById('table-grid');
+
+    const tablesData = [
+      {
+        id: 'p1',
+        header: 'Deterministic Access',
+        icon: 'bi-fingerprint',
+        items: [
+          { title: 'Phishing Resistance', content: 'Every user, with no exceptions, signs in with a phishing-resistant credential. Passkeys are defined, assigned, and enforced. Credential theft, password phishing, and MFA fatigue are things of the past.' },
+          { title: 'Compliant Devices', content: 'Only enrolled devices that meet your security requirements can reach your data. Everything else is turned away at the door, no matter how valid the authentication or session.' },
+          { title: 'Self-Service Risk Recovery', content: 'Risk detected heuristically, such as an unusual sign-in, can be cleared by users themselves using seamless deterministic controls. No more forced password resets and Helpdesk calls.' },
+          { title: 'Session Protection', content: 'Token protection and continuous access evaluation are in place, so stolen or replayed sessions fail to grant access, and revoking a user takes effect almost immediately. (This is largely, but not entirely redundant with device compliance enforced.)' },
+          { title: 'Secure Enrolment', content: 'It is easy to create requirement loops, such as needing a compliant device to enrol a passkey and a passkey to enrol the device. Secure paths for device and passkey enrolment exist, so enforcement never depends on an exception.' }
+        ]
+      },
+      {
+        id: 'p2',
+        header: 'Zero Admin',
+        icon: 'bi-person-gear',
+        items: [
+          { title: 'Just-in-Time Privilege', content: 'Admin roles are still needed sometimes, but nobody holds them permanently. Roles are activated for a limited term, and only by users who are regularly reviewed and approved to hold them.' },
+          { title: 'Approval Flow', content: 'When an admin wants to activate a privileged role, the request goes to designated approvers who review and approve or deny it. No more rogue admins having free run of the environment.' },
+          { title: 'Admin Safeguards', content: 'Administrative users face additional access scrutiny. Admin accounts are separate from everyday accounts and carry no licences, so there is no inbox to phish. They are held to stronger conditional access policies with shorter sessions, so privileged access stays tightly controlled.' },
+          { title: 'Local Admin', content: 'Devices are limited to regular users. When a specific task needs admin privileges on a specific device, one-time credentials are issued for that job, and local admin passwords are unique and rotated.' },
+          { title: 'Emergency Access', content: 'Emergency global admin accounts are set up to keep working through maximal system failure: bound to physical keys, locked away for very rainy days, and any use raises an alert.' }
+        ]
+      },
+      {
+        id: 'p3',
+        header: 'Execution Control',
+        icon: 'bi-terminal-x',
+        items: [
+          { title: 'Application Whitelisting', content: 'Antivirus chases: new malware is discovered and added to a list. App control puts you in charge, you approve what is allowed to run and everything else is denied.' },
+          { title: 'Web Browser Security', content: 'Browsers are a critical path to your systems. The are hardened, ad blocking is mandated, and unapproved extensions are rejected.' },
+          { title: 'Office Protections', content: 'Office macros are controlled, Office apps can\'t launch other programs or inject code, scripts and email attachments can\'t run executables, and Windows exploit protection is switched on. Attacks that rely on someone opening a file have nowhere to go.' },
+          { title: 'Cloud Application Controls', content: 'Normal users cannot open doors into your cloud environment by installing or consenting to applications. Instead, they get a path to request admin approval for valid applications.' },
+          { title: 'Advanced Attack Defence', content: 'Vulnerable drivers are blocked, standard utilities can’t be combined into attack tools (so called “living off the land”), stored credentials are shielded from theft, and legacy protocols are switched off.' }
+        ]
+      },
+      {
+        id: 'p4',
+        header: 'Hardened Environment',
+        icon: 'bi-shield-lock-fill',
+        items: [
+          { title: 'Isolated Backups', content: 'Backups are automated, regularly tested, and cover both data and configuration. They stay out of reach even if your environment is compromised.' },
+          { title: 'Email Security', content: 'DMARC, SPF and DKIM: alphabet soup that keeps outsiders from sending mail that pretends to be from your company.' },
+          { title: 'Encryption', content: 'Encryption is enforced on every device, turning a lost or stolen laptop from a catastrophe into an inconvenience.' },
+          { title: 'Patch Management', content: 'What gets patched, and when, is defined and then enforced. Users are not left to their own schedule.' },
+          { title: 'File Sharing Defaults', content: 'Files cannot leave the business by accident or in bulk. External sharing and anonymous links across SharePoint and OneDrive are restricted to what the business needs.' }
+        ]
+      }
+    ];
+
+    tablesData.forEach((table, tableIndex) => {
+      const rowsHtml = table.items.map((item, rowIndex) => {
+        const collapseId = `detail-t${tableIndex + 1}-r${rowIndex + 1}`;
+        return `
+          <tr class="clickable-row" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="false" aria-controls="${collapseId}">
+            <td>
+              <a href="#${collapseId}" class="text-decoration-none text-dark d-flex justify-content-between align-items-center" onclick="event.preventDefault()">
+                <span>${item.title}</span>
+                <span class="text-primary small">+</span>
+              </a>
+            </td>
+          </tr>
+          <tr class="collapse-row">
+            <td>
+              <div class="collapse" id="${collapseId}">
+                <div class="p-3 bg-light border-top small text-muted">
+                  ${item.content}
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      grid.innerHTML += `
+        <div class="col-12 col-sm-6" id="${table.id}">
+          <table class="table table-bordered mb-0">
+            <thead class="table-light">
+              <tr>
+                <th scope="col" class="text-center py-3">
+                  <div class="d-flex flex-column align-items-center gap-1">
+                    <i class="bi ${table.icon} fs-2"></i>
+                    <span>${table.header}</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

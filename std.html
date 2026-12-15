@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriState.io</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .hero-section {background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://placehold.co/1920x600/334155/ffffff?text=Hero+Background') center/cover no-repeat; min-height: 420px;}
+    #table-grid thead th {background: linear-gradient(135deg, #ced4da 0%, #e9ecef 52%, #ffffff40 100%);}
+    .fw-btn:hover .fw-sub {color: rgba(255, 255, 255, 0.8) !important;}
+    .clickable-row {cursor: pointer;}
+    .clickable-row:hover td {background-color: #e9ecef;}
+    .clickable-row:hover a.ctl {color: #0a58ca !important; text-decoration: underline !important;}
+    .collapse-row td {padding: 0 !important; border-top: none;}
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand d-inline-flex flex-column align-items-end lh-1 py-1" href="#">
+          <span class="fw-bold">VeriState.io</span>
+          <small class="text-white-50 fw-normal mt-1" style="font-size: 0.7rem;">by Decoheron</small>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/docs.html">Docs</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/std.html">Compliance</a></li>
+            <li class="nav-item"><a class="nav-link" href="/vs.html">Vs.</a></li>
+            <li class="nav-item"><a class="nav-link" href="/wtf.html">WTF?</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://decoheron.com" target="_blank">Provider</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<section id="standards-alignment" class="py-5 border-top">
+  <div class="container">
+    <div class="mb-4">
+      <h2 class="fw-bold">Standards &amp; Framework Alignment</h2>
+      <p class="text-muted mb-0">
+        Select a standard in the bar below to see how VeriState addresses its requirements.
+      </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Security Standards" id="framework-bar"></div>
+
+    <div class="p-3 mb-4 rounded border d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2"
+         style="background: linear-gradient(135deg, #ced4da 0%, #e9ecef 52%, #ffffff40 100%);">
+      <div>
+        <div class="fw-bold text-dark" id="active-fw-title"></div>
+        <div class="small text-muted" id="active-fw-desc"></div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle mb-0">
+        <thead class="table-light">
+          <tr id="thead-row"></tr>
+        </thead>
+        <tbody id="alignment-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+ <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>&copy; 2026 VeriState. All rights reserved.</small>
+    </div>
+  </footer>
+
+<!-- Bootstrap JS: drives the navbar toggler and the expandable table rows. Remove if your site layout already loads it. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const frameworks = [
+    { id: 'all', label: 'All Standards', tag: 'Crosswalk', description: 'Side-by-side view of how each VeriState control maps across Australian and US standards and the D3FEND defensive techniques.' },
+    { id: 'smb1001', label: 'SMB1001', tag: 'Levels 1–5', description: 'SMB1001 is an Australian cyber security standard for small and medium businesses, published by Dynamic Standards International. It sets controls across five certification levels, from Bronze to Diamond, so a business can build up in stages and show customers and insurers how mature its security is.' },
+    { id: 'asd', label: 'ASD Essentials', tag: 'Cloud Principles', description: 'The Australian Signals Directorate\'s modern, practical guidance for securing enterprise, cloud, and operational technology environments. Its principles break down into specific actions, each mapped to the Information Security Manual.' },
+    { id: 'e8', label: 'ASD Essential Eight', tag: 'Mitigation Strategies', description: 'The Australian Signals Directorate\'s distilled mitigation strategies into the eight most impactful controls, a critical prescriptive baseline for making Windows environments difficult to compromise and quick to recover.' },
+    { id: 'nist800171', label: 'NIST SP 800-171', tag: 'CUI Protection', description: 'NIST SP 800-171 is a US standard that sets out the security requirements for protecting Controlled Unclassified Information (CUI) on systems outside the federal government, such as those run by defence contractors and other suppliers. Revision 2 groups its 110 requirements into 14 families, including Access Control, Configuration Management, and System and Information Integrity.' },
+    { id: 'vlsbc', label: 'VLSB+C', tag: 'Legal Practice', description: 'The VLSB+C Minimum Cybersecurity Expectations are set by the Victorian Legal Services Board and Commissioner for law practices in Victoria. They describe the baseline security a practice is expected to maintain to protect client information, grouped into critical controls, system controls, and behavioural controls.' },
+    { id: 'd3fend', label: 'MITRE D3FEND', tag: 'Defensive Techniques', description: 'MITRE D3FEND is a knowledge graph of defensive cybersecurity countermeasures, developed by MITRE with funding from the NSA as a counterpart to ATT&CK. Its techniques are grouped by tactic (Model, Harden, Detect, Isolate, Deceive, Evict, Restore) and describe what a defender can do to counter adversary behaviour.' }
+  ];
+
+  const FAM = { DA: 'Deterministic Access', ZA: 'Zero Admin', EC: 'Execution Control', HE: 'Hardened Environment' };
+
+  const ASD = {
+    'PRO-04': 'Secure configuration management', 'PRO-05': 'Secure administration', 'PRO-06': 'Vulnerability management',
+    'PRO-07': 'Trustworthy software', 'PRO-08': 'Cryptographic protection', 'PRO-09': 'Content filtering',
+    'PRO-10': 'Regular and proven backups', 'PRO-12': 'Least privilege access', 'PRO-13': 'Identity, credential and access management',
+    'PRO-16': 'Cyber supply chain security', 'DET-02': 'Cyber security event detection', 'DET-04': 'Baselined high-risk access activities'
+  };
+
+
+  const controls = [];
+  const cnt = { DA: 0, ZA: 0, EC: 0, HE: 0 };
+  // C(family, name, description, smb "level~control~status;...", asd "id:actions;...")
+  function C(fam, name, summary, smb, asd) {
+    controls.push({
+      fam, name, summary, code: `VS.${fam}.0${++cnt[fam]}`,
+      smb: smb ? smb.split(';').map(s => s.split('~')) : [],
+      asd: asd ? asd.split(';').map(s => s.split(':')) : []
+    });
+  }
+
+  C('DA', 'Phishing Resistance', 'Every user, with no exceptions, signs in with a phishing-resistant credential. Passkeys are defined, assigned and enforced, so credential theft, password phishing and MFA fatigue become things of the past. Legacy protocols, device code flow and authentication transfer are rejected outright, so strong authentication cannot be bypassed.',
+    'Silver~MFA on employee email~Full;Gold~MFA on business apps and social media~Full;Platinum~MFA where important data is stored~Full;Bronze~Strong password hygiene~Full;Silver~Individual user accounts~Supports;Silver~Password manager~Partial',
+    'PRO-13:2');
+  C('DA', 'Compliant Devices', 'A device compliance policy is comprehensively defined and enforced. Unpatched or misconfigured devices are remediated, and unapproved devices are blocked from company data.',
+    'Bronze~Firewall~Partial;Bronze~Antivirus on all devices~Full;Gold~EDR (Diamond: EDR with MDR)~Full',
+    'PRO-04:2;DET-04:1');
+  C('DA', 'Self-Service Risk Recovery', 'Risk detected heuristically, such as an unusual sign-in, can be cleared by users themselves using strong authentication on an enrolled device. No more forced password resets and helpdesk calls. Users flagged as high risk, including by insider risk signals, are forced to re-authenticate or locked out.',
+    '', 'DET-04:1');
+  C('DA', 'Session Protection', 'Token protection and continuous access evaluation are in place, so stolen or replayed sessions fail to grant access, and revoking a user takes effect almost immediately.',
+    '', 'PRO-13:2');
+  C('DA', 'Secure Enrolment', 'Secure paths for device and passkey enrolment exist, so enforcement never depends on an exception and there are no requirement loops (a compliant device needed to enrol a passkey, a passkey needed to enrol the device).',
+    'Silver~Individual user accounts~Supports', 'PRO-13:2');
+
+  C('ZA', 'Just-in-Time Privilege', 'Nobody holds admin roles permanently. Roles are activated for a limited term, and only by users who are regularly reviewed and approved to hold them.',
+    'Silver~No admin privileges for standard accounts~Full;Platinum~Remote access cloud credentials~Partial',
+    'PRO-05:2');
+  C('ZA', 'Approval Flow', 'Requests to activate a privileged role go to designated approvers who review and approve or deny them. No more rogue admins having free run of the environment.',
+    'Silver~No admin privileges for standard accounts~Supports', 'PRO-12:2;PRO-05:1');
+  C('ZA', 'Admin Safeguards', 'Admin accounts are separate from everyday accounts and carry no licences, so there is no inbox to phish. They face stronger conditional access policies with shorter sessions.',
+    'Silver~No admin privileges for standard accounts~Supports;Silver~Individual user accounts~Supports', 'PRO-05:2;PRO-12:1');
+  C('ZA', 'Local Admin Rights', 'Devices are limited to regular users. When a task needs admin privileges on a specific device, one-time credentials are issued for that job, and local admin passwords are unique and rotated.',
+    'Silver~No admin privileges for standard accounts~Full;Silver~Individual user accounts~Supports', 'PRO-12:1;PRO-13:1');
+  C('ZA', 'Emergency Access', 'Emergency global admin accounts keep working through maximal system failure: bound to physical keys, locked away, and any use raises an alert.',
+    'Platinum~Remote access cloud credentials~Supports', 'PRO-13:1');
+
+  C('EC', 'Application Whitelist', 'Antivirus chases new malware. App control puts you in charge: you approve what is allowed to run and everything else is denied.',
+    'Diamond~Application control~Full', 'PRO-07:2');
+  C('EC', 'Web Browser Security', 'Browser extensions are a critical path to your data, especially cloud services. Ad blocking is mandated and unapproved extensions are rejected.',
+    '', 'PRO-07:3;PRO-09:1');
+  C('EC', 'Cloud Application Approvals', 'Normal users cannot open doors into your cloud environment by installing or consenting to applications. They get a path to request admin approval for valid applications.',
+    'Diamond~Supplier digital trust programme~Partial', 'PRO-16:1;PRO-07:1');
+  C('EC', 'Office Protections', 'Internet macros are blocked, Office apps cannot launch other programs or inject code, scripts and attachments cannot run executables, and Windows exploit protection is on. Encrypted DNS and C2 filtering are enforced.',
+    'Diamond~Disable untrusted Office macros~Full', 'PRO-04:2;PRO-09:2');
+  C('EC', 'Advanced Attack Defense', 'Vulnerable drivers are blocked, standard utilities cannot be combined into attack tools (living off the land), stored credentials are shielded, and legacy protocols such as SMBv1, NTLM and LLMNR are off.',
+    'Gold~EDR (Diamond: EDR with MDR)~Supports', 'DET-04:1;PRO-04:1');
+
+  C('HE', 'Isolated Backups', 'Backups are automated, regularly tested, and cover both data and configuration. They stay out of reach even if your environment is compromised.',
+    'Bronze~Backup and recovery~Full', 'PRO-10:8');
+  C('HE', 'Email Security', 'DMARC, SPF and DKIM keep outsiders from sending mail that pretends to be from your company.',
+    'Silver~Email authentication (SPF, DKIM, DMARC)~Full', 'PRO-09:2');
+  C('HE', 'Encryption', 'Encryption is enforced on every device, turning a lost or stolen laptop from a catastrophe into an inconvenience.',
+    'Diamond~Encryption of important data at rest~Partial', 'PRO-08:1');
+  C('HE', 'Patch Management', 'What gets patched, and when, is defined and then enforced. Users are not left to their own schedule.',
+    'Bronze~Automatic updates and patches~Full', 'PRO-06:4');
+  C('HE', 'File Sharing', 'Files cannot leave the business by accident or in bulk. External sharing and anonymous links across SharePoint and OneDrive are restricted to what the business needs.',
+    '', 'PRO-12:1;PRO-09:1');
+
+  // Requirement-centric mappings for the standards that are not derived from the solution page.
+  // Each row: [group, id, requirement, [[VeriState control, status, how it is addressed], ...]]
+  const REQ = {
+    vlsbc: [
+      ['Critical controls', '', 'Security updates', [
+        ['VS.HE.04', 'Full', 'Patch timing is defined and enforced, so devices and apps stay current without relying on users to check.'],
+        ['VS.DA.02', 'Supports', 'Unpatched devices are remediated or blocked from company data.']]],
+      ['Critical controls', '', 'Passwords and logins', [
+        ['VS.DA.01', 'Full', 'Passkeys replace passwords, so weak, reused, shared or phished passwords stop being an exposure.']]],
+      ['Critical controls', '', 'Multi-factor authentication (MFA)', [
+        ['VS.DA.01', 'Full', 'Every user signs in with phishing-resistant MFA, so there are no codes to share and no prompts to approve by mistake.'],
+        ['VS.DA.04', 'Supports', 'Stolen or replayed sessions fail, and revoking a user takes effect almost immediately.']]],
+      ['System controls', '', 'Security software', [
+        ['VS.DA.02', 'Full', 'Defender antivirus, EDR and firewall are required by the device compliance policy.'],
+        ['VS.EC.04', 'Supports', 'Encrypted DNS with malware and C2 filtering is enforced on all devices.'],
+        ['VS.EC.01', 'Supports', 'Only approved software can run, which rules out pirated or unapproved applications.']]],
+      ['System controls', '', 'Access control', [
+        ['VS.ZA.04', 'Full', 'Devices are limited to standard users, with one-time local admin credentials issued only for a specific job.'],
+        ['VS.ZA.03', 'Full', 'Admin accounts are separate from everyday accounts.'],
+        ['VS.ZA.01', 'Supports', 'Nobody holds admin roles permanently, and holders are regularly reviewed.'],
+        ['VS.HE.05', 'Supports', 'External sharing is restricted to what the business needs.']]],
+      ['System controls', '', 'Devices', [
+        ['VS.HE.03', 'Full', 'Disk encryption is enforced on every device.'],
+        ['VS.DA.02', 'Supports', 'Unapproved and non-compliant devices, including personal ones, are blocked from company data.']]],
+      ['System controls', '', 'Information security', [
+        ['VS.HE.03', 'Partial', 'Encryption is enforced on every device, covering client data stored locally.'],
+        ['VS.HE.05', 'Supports', 'Files cannot leave the business by accident or in bulk.']]],
+      ['System controls', '', 'Backups', [
+        ['VS.HE.01', 'Full', 'Backups are automated, regularly tested, cover data and configuration, and sit out of reach of a compromised environment.']]]
+    ],
+    e8: [
+      ['', '', 'Application control', [
+        ['VS.EC.01', 'Full', 'Only approved applications can run and everything else is denied.']]],
+      ['', '', 'Patch applications', [
+        ['VS.HE.04', 'Full', 'What gets patched, and when, is defined and enforced.'],
+        ['VS.DA.02', 'Supports', 'Devices with missing patches are remediated or blocked.']]],
+      ['', '', 'Configure Microsoft Office macro settings', [
+        ['VS.EC.04', 'Full', 'Office macros from the internet are blocked.']]],
+      ['', '', 'User application hardening', [
+        ['VS.EC.04', 'Full', 'Office apps cannot launch other programs or inject code, scripts and attachments cannot run executables, and Windows exploit protection is on.'],
+        ['VS.EC.02', 'Full', 'Ad blocking is mandated and unapproved browser extensions are rejected.'],
+        ['VS.EC.05', 'Supports', 'Living-off-the-land utilities are restricted and legacy protocols are switched off.']]],
+      ['', '', 'Restrict administrative privileges', [
+        ['VS.ZA.01', 'Full', 'Admin roles are activated for a limited term, only by reviewed and approved users.'],
+        ['VS.ZA.02', 'Full', 'Role activation goes to designated approvers.'],
+        ['VS.ZA.03', 'Full', 'Admin accounts are separate, unlicensed and held to stronger conditional access.'],
+        ['VS.ZA.04', 'Full', 'Devices are limited to regular users, with one-time credentials for specific jobs.'],
+        ['VS.ZA.05', 'Supports', 'Emergency accounts are bound to physical keys and any use raises an alert.']]],
+      ['', '', 'Patch operating systems', [
+        ['VS.HE.04', 'Full', 'OS patch timing is defined and enforced rather than left to users.'],
+        ['VS.DA.02', 'Supports', 'Devices running unpatched operating systems are remediated or blocked.']]],
+      ['', '', 'Multi-factor authentication', [
+        ['VS.DA.01', 'Full', 'Every user signs in with a phishing-resistant credential, with no exceptions.'],
+        ['VS.DA.04', 'Supports', 'Token protection means stolen sessions cannot be replayed.'],
+        ['VS.DA.05', 'Supports', 'Secure enrolment paths mean passkey enrolment never depends on an exception.'],
+        ['VS.ZA.03', 'Supports', 'Administrators face stronger conditional access with shorter sessions.']]],
+      ['', '', 'Regular backups', [
+        ['VS.HE.01', 'Full', 'Backups are automated, regularly tested, and stay out of reach if the environment is compromised.']]]
+    ],
+    nist800171: [
+      ['Access Control', '3.1.1', 'Limit system access to authorized users, processes acting on behalf of users, and devices', [
+        ['VS.DA.02', 'Full', 'Unapproved devices are blocked from company data.'],
+        ['VS.DA.01', 'Supports', 'Only the genuine user can complete sign-in.']]],
+      ['Access Control', '3.1.3', 'Control the flow of CUI in accordance with approved authorizations', [
+        ['VS.HE.05', 'Partial', 'External sharing and anonymous links across SharePoint and OneDrive are restricted.']]],
+      ['Access Control', '3.1.4', 'Separate the duties of individuals to reduce the risk of malevolent activity without collusion', [
+        ['VS.ZA.02', 'Supports', 'Privileged role requests are reviewed by designated approvers.']]],
+      ['Access Control', '3.1.5', 'Employ the principle of least privilege, including for specific security functions and privileged accounts', [
+        ['VS.ZA.01', 'Full', 'Nobody holds admin roles permanently.'],
+        ['VS.ZA.04', 'Full', 'Devices are limited to regular users, with one-time credentials for specific jobs.'],
+        ['VS.ZA.02', 'Supports', 'Role activation needs approval.']]],
+      ['Access Control', '3.1.6', 'Use non-privileged accounts or roles when accessing nonsecurity functions', [
+        ['VS.ZA.03', 'Full', 'Admin accounts are separate from everyday accounts.'],
+        ['VS.ZA.04', 'Full', 'Everyday device use is as a regular user.']]],
+      ['Access Control', '3.1.7', 'Prevent non-privileged users from executing privileged functions', [
+        ['VS.ZA.01', 'Partial', 'Privileged roles can only be activated by reviewed and approved users.'],
+        ['VS.ZA.04', 'Supports', 'Local admin rights are issued per job, not held.']]],
+      ['Access Control', '3.1.11', 'Terminate a user session after a defined condition', [
+        ['VS.DA.04', 'Supports', 'Continuous access evaluation ends revoked sessions almost immediately.'],
+        ['VS.ZA.03', 'Supports', 'Administrative sessions are shorter.']]],
+      ['Access Control', '3.1.18', 'Control connection of mobile devices', [
+        ['VS.DA.02', 'Supports', 'Only enrolled, compliant devices can reach company data.']]],
+      ['Access Control', '3.1.19', 'Encrypt CUI on mobile devices and mobile computing platforms', [
+        ['VS.HE.03', 'Full', 'Encryption is enforced on every device.']]],
+      ['Configuration Management', '3.4.1', 'Establish and maintain baseline configurations and inventories of organizational systems', [
+        ['VS.DA.02', 'Full', 'A device compliance baseline is defined and enforced across enrolled devices.']]],
+      ['Configuration Management', '3.4.2', 'Establish and enforce security configuration settings for IT products', [
+        ['VS.DA.02', 'Full', 'Compliance policy enforces the defined settings.'],
+        ['VS.EC.04', 'Supports', 'Office and exploit protection settings are enforced.'],
+        ['VS.EC.05', 'Supports', 'Operating system hardening settings are enforced.']]],
+      ['Configuration Management', '3.4.6', 'Employ the principle of least functionality', [
+        ['VS.EC.05', 'Supports', 'Legacy protocols such as SMBv1, NTLM and LLMNR are switched off.'],
+        ['VS.EC.01', 'Supports', 'Only approved programs can run.']]],
+      ['Configuration Management', '3.4.7', 'Restrict, disable, or prevent the use of nonessential programs, functions, ports, protocols, and services', [
+        ['VS.EC.05', 'Full', 'Legacy protocols are off and vulnerable drivers are blocked.'],
+        ['VS.EC.01', 'Supports', 'Unapproved programs are denied.']]],
+      ['Configuration Management', '3.4.8', 'Apply deny-by-exception or deny-all, permit-by-exception policy for software', [
+        ['VS.EC.01', 'Full', 'Deny-all, permit-by-exception application control: you approve what runs.']]],
+      ['Configuration Management', '3.4.9', 'Control and monitor user-installed software', [
+        ['VS.EC.01', 'Full', 'Users cannot run software that has not been approved.'],
+        ['VS.EC.02', 'Supports', 'Unapproved browser extensions are rejected.'],
+        ['VS.EC.03', 'Supports', 'Users cannot install or consent to cloud applications without admin approval.']]],
+      ['Identification and Authentication', '3.5.2', 'Authenticate the identities of users, processes, or devices before allowing access', [
+        ['VS.DA.01', 'Full', 'Users authenticate with phishing-resistant credentials.'],
+        ['VS.DA.02', 'Full', 'Devices must be enrolled and compliant.']]],
+      ['Identification and Authentication', '3.5.3', 'Use multifactor authentication for local and network access to privileged accounts and for network access to non-privileged accounts', [
+        ['VS.DA.01', 'Full', 'Phishing-resistant MFA is enforced for every user.'],
+        ['VS.ZA.03', 'Supports', 'Administrators face stronger conditional access policies.']]],
+      ['Identification and Authentication', '3.5.4', 'Employ replay-resistant authentication mechanisms for network access', [
+        ['VS.DA.01', 'Full', 'Passkeys are cryptographically bound to the sign-in, so captured credentials cannot be replayed.'],
+        ['VS.DA.04', 'Full', 'Token protection stops stolen sessions from being replayed.']]],
+      ['Media Protection', '3.8.9', 'Protect the confidentiality of backup CUI at storage locations', [
+        ['VS.HE.01', 'Full', 'Backups stay out of reach even if the environment is compromised.']]],
+      ['System and Communications Protection', '3.13.16', 'Protect the confidentiality of CUI at rest', [
+        ['VS.HE.03', 'Full', 'Encryption is enforced on every device.']]],
+      ['System and Information Integrity', '3.14.1', 'Identify, report, and correct system flaws in a timely manner', [
+        ['VS.HE.04', 'Full', 'What gets patched, and when, is defined and enforced.'],
+        ['VS.DA.02', 'Supports', 'Devices with missing patches are remediated or blocked.']]],
+      ['System and Information Integrity', '3.14.2', 'Provide protection from malicious code at designated locations', [
+        ['VS.DA.02', 'Full', 'Antivirus and EDR are required by the device compliance policy.'],
+        ['VS.EC.01', 'Supports', 'Unapproved executables are denied.'],
+        ['VS.EC.04', 'Supports', 'Scripts and email attachments cannot run executables.']]]
+    ],
+    d3fend: [
+      ['Model', 'D3-OAM', 'Operational Activity Mapping', [
+        ['VS.ZA.01', 'Aligned', 'Who may hold each privileged role is defined and regularly reviewed (Access Modeling, D3-AM).'],
+        ['VS.ZA.02', 'Aligned', 'Designated approvers are defined for privileged role requests (Organization Mapping, D3-OM).']]],
+      ['Model', 'D3-AI', 'Asset Inventory', [
+        ['VS.DA.02', 'Aligned', 'Enrolled devices and their compliance state are tracked (Hardware Component Inventory, D3-HCI; Configuration Inventory, D3-CI).'],
+        ['VS.EC.01', 'Aligned', 'The approved application list acts as the software inventory (Software Inventory, D3-SWI).'],
+        ['VS.EC.03', 'Aligned', 'Cloud applications in the tenant are recorded, and new ones need admin approval (D3-SWI).']]],
+      ['Harden', 'D3-AA', 'Agent Authentication', [
+        ['VS.DA.01', 'Aligned', 'Every user authenticates with phishing-resistant passkeys (Multi-factor Authentication, D3-MFA).'],
+        ['VS.DA.05', 'Aligned', 'Secure enrolment paths mean passkey registration never depends on an exception (D3-MFA).'],
+        ['VS.ZA.05', 'Aligned', 'Emergency admin accounts are bound to physical keys (D3-MFA).']]],
+      ['Harden', 'D3-CH', 'Credential Hardening', [
+        ['VS.DA.04', 'Aligned', 'Token protection binds sessions to the device they were issued to (Token Binding, D3-TB).'],
+        ['VS.ZA.04', 'Aligned', 'Local admin passwords are unique and rotated (Credential Rotation, D3-CRO).'],
+        ['VS.DA.01', 'Aligned', 'Passkeys replace passwords, so weak and reused passwords drop out of scope (Strong Password Policy, D3-SPP).']]],
+      ['Harden', 'D3-PH', 'Platform Hardening', [
+        ['VS.HE.03', 'Aligned', 'Disk encryption is enforced on every device (Disk Encryption, D3-DENCR).'],
+        ['VS.HE.04', 'Aligned', 'Patch timing is defined and enforced (Software Update, D3-SU).'],
+        ['VS.EC.05', 'Aligned', 'Vulnerable drivers are blocked (Driver Load Integrity Checking, D3-DLIC).'],
+        ['VS.ZA.04', 'Aligned', 'Devices are limited to regular users, so system configuration cannot be changed at will (System Configuration Permissions, D3-SCP).'],
+        ['VS.DA.02', 'Aligned', 'A device compliance baseline is defined and enforced.']]],
+      ['Harden', 'D3-AH', 'Application Hardening', [
+        ['VS.EC.04', 'Aligned', 'Internet macros are blocked and Office apps cannot launch other programs or inject code (Application Configuration Hardening, D3-ACH).'],
+        ['VS.EC.02', 'Aligned', 'Ad blocking is mandated and unapproved browser extensions are rejected (D3-ACH).'],
+        ['VS.EC.05', 'Aligned', 'Legacy protocols such as SMBv1, NTLM and LLMNR are switched off (D3-ACH).']]],
+      ['Detect', 'D3-UBA', 'User Behavior Analysis', [
+        ['VS.DA.03', 'Aligned', 'Entra risky-user detection flags unusual sign-ins and compromised accounts, and Purview insider risk levels add a second signal. Both are enforced by Conditional Access (Authentication Event Thresholding, D3-ANET).'],
+        ['VS.DA.04', 'Aligned', 'Continuous access evaluation re-checks sessions as conditions change.']]],
+      ['Isolate', 'D3-EI', 'Execution Isolation', [
+        ['VS.EC.01', 'Aligned', 'Deny-all, permit-by-exception application control (Executable Allowlisting, D3-EAL).'],
+        ['VS.EC.05', 'Aligned', 'Vulnerable drivers and living-off-the-land utilities are blocked (Executable Denylisting, D3-EDL).'],
+        ['VS.EC.04', 'Aligned', 'Scripts and email attachments cannot run executables.']]],
+      ['Isolate', 'D3-APA', 'Access Policy Administration', [
+        ['VS.ZA.01', 'Aligned', 'Admin roles are granted for a limited term to reviewed users (User Account Permissions, D3-UAP).'],
+        ['VS.ZA.02', 'Aligned', 'Privileged role activation goes through designated approvers.'],
+        ['VS.ZA.03', 'Aligned', 'Admin accounts are separate from everyday accounts and carry no licences (D3-UAP).'],
+        ['VS.ZA.04', 'Aligned', 'Devices are limited to regular users, with one-time local admin credentials per job (D3-UAP).'],
+        ['VS.HE.05', 'Aligned', 'External sharing and anonymous links are restricted to what the business needs (User Group Permissions, D3-UGPH).'],
+        ['VS.EC.03', 'Aligned', 'Users cannot grant cloud applications access to company data without admin approval.']]],
+      ['Isolate', 'D3-NI', 'Network Isolation', [
+        ['VS.EC.04', 'Aligned', 'Encrypted DNS with malware and C2 filtering is enforced on all devices (DNS Denylisting, D3-DNSDL).'],
+        ['VS.DA.02', 'Aligned', 'The device firewall is required by the compliance policy (Network Traffic Filtering, D3-NTF).'],
+        ['VS.HE.02', 'Aligned', 'SPF, DKIM and DMARC let receiving servers reject mail that spoofs your domain (Email Filtering, D3-EF).']]],
+      ['Evict', 'D3-CE', 'Credential Eviction', [
+        ['VS.DA.03', 'Aligned', 'Users flagged as high risk, or by insider risk, are forced to re-authenticate or locked out by Conditional Access (Account Locking, D3-AL; Authentication Cache Invalidation, D3-ANCI).'],
+        ['VS.DA.04', 'Aligned', 'Continuous access evaluation makes a revoked user lose access almost immediately (Authentication Cache Invalidation, D3-ANCI; Credential Revocation, D3-CR).']]],
+      ['Restore', 'D3-RO', 'Restore Object', [
+        ['VS.HE.01', 'Aligned', 'Backups cover data and configuration and are regularly tested (Restore File, D3-RF; Restore Email, D3-RE; Restore Configuration, D3-RC).']]],
+      ['Restore', 'D3-RA', 'Restore Access', [
+        ['VS.DA.03', 'Aligned', 'Users clear a risk flag themselves with strong authentication on an enrolled device (Restore User Account Access, D3-RUAA).'],
+        ['VS.DA.05', 'Aligned', 'Secure paths exist to enrol a new passkey or device (Reissue Credential, D3-RIC).'],
+        ['VS.ZA.05', 'Aligned', 'Emergency admin accounts keep working through maximal system failure (D3-RUAA).']]]
+    ]
+  };
+  const EV = {
+    'VS.DA.01': 'Policy state snapshots verify conditional access enforcement, legacy auth blocks, and admin MFA coverage.',
+    'VS.DA.02': 'Evaluates device compliance posture, encryption status, and patch drift from endpoint management telemetry.',
+    'VS.HE.01': 'Captures backup configuration state, retention/isolation settings, and restore verification records.'
+  };
+
+
+  function items(c, key) {
+    if (key === 'smb1001') {
+      const a = c.smb.map(([tag, ref, status]) => ({ tag, ref, status }));
+      return a.length ? a : [{ ref: 'No direct SMB1001 control', status: 'None' }];
+    }
+    if (key === 'asd') return c.asd.map(([id, n]) => ({ tag: id, ref: ASD[id], status: 'Aligned', note: `${n} action${n > 1 ? 's' : ''}` }));
+    return (REQ[key] || []).flatMap(([group, tag, ref, links]) => links.filter(l => l[0] === c.code).map(l => ({ tag, ref, status: l[1], note: l[2] })));
+  }
+  const graded = key => !['asd', 'd3fend'].includes(key);
+  const mapped = (c, key) => items(c, key).some(i => i.status !== 'None');
+
+  function crosswalk(c) {
+    const rows = frameworks.filter(f => f.id !== 'all' && mapped(c, f.id)).map(f => {
+      const txt = items(c, f.id).map(i => `${i.tag ? i.tag + ' ' : ''}${i.ref}${graded(f.id) ? ' (' + i.status + ')' : ''}`).join(', ');
+      return `<div class="mb-1"><strong>${f.label}:</strong> ${txt}</div>`;
+    }).join('');
+    const ev = EV[c.code] ? `<div class="mt-2"><strong>Verification &amp; Evidence Approach:</strong> ${EV[c.code]}</div>` : '';
+    return rows + ev;
+  }
+
+  const barEl = document.getElementById('framework-bar');
+  const tbodyEl = document.getElementById('alignment-tbody');
+  const titleEl = document.getElementById('active-fw-title');
+  const descEl = document.getElementById('active-fw-desc');
+  let activeFramework = 'all';
+
+  function renderBar() {
+    barEl.innerHTML = frameworks.map(fw => {
+      const on = fw.id === activeFramework;
+      return `<button type="button" role="tab" aria-selected="${on}" data-fw="${fw.id}"
+          class="fw-btn btn text-start px-3 py-2 ${on ? 'btn-primary' : 'btn-outline-primary'}">
+          <div class="fw-semibold small">${fw.label}</div>
+          <div class="fw-sub ${on ? 'text-white-50' : 'text-muted'}" style="font-size: 0.72rem;">${fw.tag}</div>
+        </button>`;
+    }).join('');
+    barEl.querySelectorAll('button[data-fw]').forEach(btn => btn.addEventListener('click', () => { activeFramework = btn.dataset.fw; renderAll(); }));
+  }
+
+  const headEl = document.getElementById('thead-row');
+  const LV = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'];
+  const first = t => t.split(/(?<=\.)\s/)[0];
+
+  // Invert the VeriState-to-standard mappings: one row per requirement of the standard.
+  function requirements(key) {
+    if (REQ[key]) return REQ[key].map(([group, tag, ref, links]) => ({ group, tag, ref,
+      links: links.map(([code, status, note]) => ({ c: controls.find(x => x.code === code), status, note })).filter(l => l.c) }));
+    const m = new Map();
+    controls.forEach(c => items(c, key).forEach(i => {
+      if (i.status === 'None') return;
+      const id = (i.tag || '') + '|' + i.ref;
+      if (!m.has(id)) m.set(id, { group: key === 'smb1001' ? i.tag : '', tag: i.tag || '', ref: i.ref, links: [] });
+      m.get(id).links.push({ c, status: i.status, note: i.note });
+    }));
+    const r = [...m.values()];
+    if (key === 'smb1001') r.sort((x, y) => LV.indexOf(x.tag) - LV.indexOf(y.tag) || x.ref.localeCompare(y.ref));
+    else if (key === 'asd') r.sort((x, y) => x.tag.localeCompare(y.tag));
+    return r;
+  }
+
+  function reqCell(r, key) {
+    const tag = key === 'smb1001' ? '' : r.tag;
+    return `${tag ? `<div class="fw-semibold small text-primary">${tag}</div>` : ''}<div class="fw-medium">${r.ref}</div>`;
+  }
+
+  function bullets(r, key, full) {
+    const legacy = !['smb1001', 'asd'].includes(key);
+    return r.links.map(l => {
+      const txt = full ? (legacy && l.note ? l.note + ' ' : '') + l.c.summary : (legacy && l.note ? l.note : first(l.c.summary));
+      return `<div class="small mb-2"><span class="fw-semibold text-primary">${l.c.code}</span> <span class="fw-medium">${l.c.name}</span>` +
+        `${key === 'asd' ? ` <span class="text-muted">(${l.note})</span>` : graded(key) ? ` <span class="text-muted">(${l.status})</span>` : ''}` +
+        `<div class="text-muted">${txt}</div></div>`;
+    }).join('');
+  }
+
+  function rowPair(id, cells, ncols, expand) {
+    return `<tr class="clickable-row" data-bs-toggle="collapse" data-bs-target="#${id}" aria-expanded="false" aria-controls="${id}">${cells}</tr>
+      <tr class="collapse-row"><td colspan="${ncols}"><div class="collapse" id="${id}"><div class="p-3 bg-light border-top small text-muted">${expand}</div></div></td></tr>`;
+  }
+
+  // "All Standards": one row per VeriState control, with every framework it maps to.
+  function viewByControl() {
+    headEl.innerHTML = ['VeriState Control|24', 'Framework Reference|36', 'How VeriState Addresses It|'].map(h => {
+      const [t, w] = h.split('|'); return `<th scope="col"${w ? ` style="width: ${w}%;"` : ''}>${t}</th>`;
+    }).join('');
+    let html = '', last = '';
+    controls.forEach(c => {
+      if (c.fam !== last) { last = c.fam; html += `<tr class="table-secondary"><th colspan="3" class="small text-uppercase">${FAM[c.fam]}</th></tr>`; }
+      const id = 'vs-' + c.code.replace(/\./g, '-');
+      const fws = frameworks.filter(f => f.id !== 'all' && mapped(c, f.id));
+      const pills = fws.map(f => {
+        const l = items(c, f.id);
+        const t = f.id === 'smb1001' ? `${l.length} control${l.length > 1 ? 's' : ''}` : f.id === 'asd' ? l.map(i => i.tag).join(', ')
+                : f.id === 'd3fend' ? `${l.length} technique${l.length > 1 ? 's' : ''}` : l.length > 2 ? `${l.length} requirements` : l.map(i => i.tag || i.ref).join(', ');
+        return `<span class="badge bg-light text-dark border me-1 mb-1">${f.label}: ${t}</span>`;
+      }).join('');
+      html += rowPair(id, `
+          <td><div class="fw-semibold small text-primary">${c.code}</div>
+            <a href="#${id}" class="ctl text-decoration-none text-dark fw-medium d-flex justify-content-between align-items-center" onclick="event.preventDefault()"><span>${c.name}</span></a></td>
+          <td>${pills}</td>
+          <td><div class="small">${c.summary}</div></td>`, 3, crosswalk(c));
+    });
+    return html;
+  }
+
+  // A single standard: one row per requirement of that standard, with the VeriState controls that satisfy it.
+  function viewByRequirement(key, fw) {
+    headEl.innerHTML = [`${fw.label} Requirement|34`, 'How VeriState Addresses It|'].map(h => {
+      const [t, w] = h.split('|'); return `<th scope="col"${w ? ` style="width: ${w}%;"` : ''}>${t}</th>`;
+    }).join('');
+    const rows = requirements(key);
+    let html = '', last = '';
+    rows.forEach((r, i) => {
+      if (r.group && r.group !== last) { last = r.group; html += `<tr class="table-secondary"><th colspan="2" class="small text-uppercase">${r.group}</th></tr>`; }
+      const how = bullets(r, key, false);
+      html += rowPair(`vs-${key}-${i}`, `<td>${reqCell(r, key)}</td><td>${how}</td>`, 2, bullets(r, key, true));
+    });
+    return html;
+  }
+
+  function renderTable() {
+    const key = activeFramework;
+    const fw = frameworks.find(f => f.id === key);
+    titleEl.textContent = fw.label;
+    descEl.textContent = fw.description;
+    tbodyEl.innerHTML = key === 'all' ? viewByControl() : viewByRequirement(key, fw);
+  }
+
+  function renderAll() { renderBar(); renderTable(); }
+  renderAll();
+</script>
+</body>
+</html>
